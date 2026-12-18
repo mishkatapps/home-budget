@@ -327,8 +327,10 @@ html[dir="ltr"] .tile-value { text-align: left; }
 .gate-video h2 { margin: 0; font-size: 1rem; text-align: center; }
 .gate-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
 .gate-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* الواجهة الإنجليزية (من اليسار لليمين): الفيديو أولًا فيظهر يسار البطاقة */
+.center.gate.en { flex-direction: row; }
 @media (max-width: 960px) {
-  .center.gate { flex-direction: column; justify-content: flex-start; }
+  .center.gate, .center.gate.en { flex-direction: column; justify-content: flex-start; }
   .center.gate .login { order: 2; }
   .center.gate .gate-video { order: 1; max-width: 380px; }
 }

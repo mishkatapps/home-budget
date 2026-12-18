@@ -115,7 +115,15 @@ export default function App() {
 
   if (me === null) {
     return (
-      <div className="center">
+      <div className={EN ? 'center' : 'center gate'}>
+        {!EN && (
+          <section className="gate-video card" aria-label="فيديو تعريفي">
+            <h2>تعرّف على ميزانية البيت في 3 دقائق</h2>
+            <div className="gate-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/YIo37Ic28cc?rel=0" title="ميزانية البيت – فيديو تعريفي" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+            </div>
+          </section>
+        )}
         <div className="login card">
           <img src="./icon.svg" alt="" width={72} height={72} />
           <button type="button" className="btn lang-btn" data-noi18n onClick={() => setLang(EN ? 'ar' : 'en')}>{EN ? 'العربية' : 'English'}</button>

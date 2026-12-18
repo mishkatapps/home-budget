@@ -320,3 +320,15 @@ textarea { font: inherit; color: var(--ink); background: var(--page); border: 1p
 html[dir="ltr"] .tile-value { text-align: left; }
 .lang-btn { position: absolute; top: 12px; inset-inline-end: 12px; }
 .login { position: relative; }
+
+/* صفحة الدخول العربية: الفيديو التعريفي يسار بطاقة الدخول على الحاسب، وفوقها على الهاتف */
+.center.gate { display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.gate-video { width: min(560px, 100%); padding: 14px; display: grid; gap: 10px; background: var(--surface); position: relative; z-index: 1; }
+.gate-video h2 { margin: 0; font-size: 1rem; text-align: center; }
+.gate-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.gate-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 960px) {
+  .center.gate { flex-direction: column; justify-content: flex-start; }
+  .center.gate .login { order: 2; }
+  .center.gate .gate-video { order: 1; max-width: 380px; }
+}
